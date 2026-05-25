@@ -1,0 +1,14 @@
+-- Submitted applications
+SELECT Id, Applicant_Name__c, Contact_Email__c, Application_Type__c, Status__c
+FROM License_Application__c
+WHERE Status__c = 'Submitted';
+
+-- Count by application type
+SELECT Application_Type__c, COUNT(Id)
+FROM License_Application__c
+GROUP BY Application_Type__c;
+
+-- Created in last 7 days
+SELECT Id, Applicant_Name__c, CreatedDate
+FROM License_Application__c
+WHERE CreatedDate = LAST_N_DAYS:7;
